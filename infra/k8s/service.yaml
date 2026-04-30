@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: modest-minsky-a91ff09958-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: modest-minsky-a91ff09958
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

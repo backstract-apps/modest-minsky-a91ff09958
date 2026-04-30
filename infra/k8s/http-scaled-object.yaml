@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: modest-minsky-a91ff09958-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-1-backstractelb-c7850b-coll-9510b2efa13440e3984c5067c039b2ad/ # e.g. /infallible-naveen-... modest-minsky-a91ff09958/
+  scaleTargetRef:
+    name: modest-minsky-a91ff09958-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: modest-minsky-a91ff09958-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
